@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domine o Financeiro do seu Negócio | Curso para Agências de Viagem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1c4e80;
+            --primary-dark: #123458;
+            --secondary: #7d9cc2;
+            --accent: #0091d5;
+            --accent-light: #6cbeec;
+            --neutral: #3d4c63;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --text: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #fafbfd;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 24px;
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--neutral);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 145, 213, 0.2);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect fill="%23123458" width="200" height="200"/><path fill="%231c4e80" d="M0 100 L200 0 L200 200 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.15;
+        }
+        
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Benefits */
+        .benefits {
+            padding: 90px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+        
+        .section-title p {
+            color: var(--neutral);
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 42px;
+            color: var(--accent);
+            margin-bottom: 25px;
+            background: rgba(108, 190, 236, 0.1);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+        }
+        
+        .benefit-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Course Content */
+        .course-content {
+            padding: 90px 0;
+            background-color: var(--light);
+        }
+        
+        .modules {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        
+        .module {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            background: white;
+        }
+        
+        .module-header {
+            background-color: white;
+            color: var(--primary);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .module-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        .module-body {
+            background-color: var(--light-gray);
+            padding: 25px;
+            display: none;
+        }
+        
+        .module-body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .module-body li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .module-body li:before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 90px 0;
+            background: linear-gradient(to bottom, var(--primary-dark), var(--primary));
+            color: white;
+            position: relative;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect fill="%23123458" width="200" height="200"/><path fill="%231c4e80" d="M0 0 L200 200 L0 200 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.1;
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonials .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            color: var(--text);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .testimonial-text:before {
+            content: """;
+            font-size: 60px;
+            color: var(--accent-light);
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: Arial;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--neutral);
+            font-size: 14px;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 90px 0;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .price-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 650px;
+            margin: 0 auto;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-card::before {
+            content: 'OFERTA ESPECIAL';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+        
+        .price {
+            font-size: 3.2rem;
+            color: var(--primary);
+            margin: 20px 0;
+            font-weight: 700;
+        }
+        
+        .price span {
+            font-size: 1.2rem;
+            color: var(--neutral);
+            font-weight: normal;
+        }
+        
+        .price-info {
+            margin-bottom: 30px;
+            color: var(--neutral);
+            font-size: 1.1rem;
+        }
+        
+        .features {
+            text-align: left;
+            margin-bottom: 35px;
+        }
+        
+        .features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        .features li i {
+            color: var(--success);
+            margin-right: 12px;
+            font-size: 18px;
+        }
+        
+        .guarantee {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 8px;
+        }
+        
+        .guarantee i {
+            color: var(--success);
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 90px 0;
+            background-color: var(--light);
+        }
+        
+        .faq-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            background: white;
+        }
+        
+        .faq-question {
+            background-color: white;
+            color: var(--dark);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-answer {
+            background-color: var(--light-gray);
+            padding: 25px;
+            display: none;
+        }
+        
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect fill="%23123458" width="200" height="200"/><path fill="%231c4e80" d="M0 0 L200 0 L200 200 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.15;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: white;
+        }
+        
+        .footer-section p, .footer-section li {
+            margin-bottom: 12px;
+            color: #ccc;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: #ccc;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-light);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="logo-text">Financeiro<span>Viagens</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#benefits">Vantagens</a></li>
+                    <li><a href="#content">Conteúdo</a></li>
+                    <li><a href="#pricing">Investimento</a></li>
+                    <li><a href="#faq">Dúvidas</a></li>
+                </ul>
+            </nav>
+            <a href="#pricing" class="btn">Quero me inscrever</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Domine o controle financeiro da sua agência de viagens</h1>
+                <p>Curso especializado para gestores e empreendedores do setor de turismo que desejam maximizar resultados, organizar as finanças e escalar seus negócios com segurança.</p>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn">Quero garantir minha vaga</a>
+                    <a href="#content" class="btn btn-outline">Ver conteúdo programático</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Vantagens exclusivas para o seu negócio</h2>
+                <p>Desenvolvemos um método específico para as necessidades financeiras do setor de viagens</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Controle financeiro preciso</h3>
+                    <p>Tenha domínio total sobre entradas, saídas e fluxo de caixa com metodologias específicas para agências.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Maximização de lucros</h3>
+                    <p>Aprenda estratégias comprovadas para aumentar sua margem de lucro em cada operação.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Precificação estratégica</h3>
+                    <p>Defina preços competitivos que cubram todos os custos e garantam rentabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Content -->
+    <section class="course-content" id="content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conteúdo programático completo</h2>
+                <p>Um currículo desenvolvido por especialistas em finanças para o segmento de viagens</p>
+            </div>
+            <div class="modules">
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule(this)">
+                        <h3>Módulo 1: Fundamentos Financeiros para Agências de Viagem</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Panorama financeiro do setor de turismo no Brasil</li>
+                            <li>Terminologia financeira essencial para agências</li>
+                            <li>Estruturação do departamento financeiro</li>
+                            <li>Análise de custos fixos versus variáveis no segmento</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule(this)">
+                        <h3>Módulo 2: Gestão de Custos e Despesas Operacionais</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Mapeamento completo de custos em agências de viagem</li>
+                            <li>Estratégias para redução de despesas operacionais</li>
+                            <li>Técnicas de negociação com fornecedores e operadoras</li>
+                            <li>Controle eficiente de comissões e taxas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule(this)">
+                        <h3>Módulo 3: Precificação Estratégica e Formação de Pacotes</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Metodologias de precificação para pacotes e serviços</li>
+                            <li>Cálculo de margens de lucro ideais para cada operação</li>
+                            <li>Estratégias de preço para diferentes temporadas</li>
+                            <li>Precificação competitiva com manutenção da rentabilidade</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule(this)">
+                        <h3>Módulo 4: Gestão de Fluxo de Caixa e Capital de Giro</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Técnicas de gestão de fluxo de caixa para agências</li>
+                            <li>Como superar a sazonalidade do setor</li>
+                            <li>Estratégias para manter capital de giro saudável</li>
+                            <li>Previsão de entradas e saídas com precisão</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule(this)">
+                        <h3>Módulo 5: Análise de Resultados e Indicadores de Performance</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Principais KPIs financeiros para agências de viagem</li>
+                            <li>Interpretação de relatórios financeiros do setor</li>
+                            <li>Análise de rentabilidade por destino, serviço e cliente</li>
+                            <li>Tomada de decisão estratégica baseada em dados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Resultados reais de quem já participou</h2>
+                <p>Depoimentos de agentes de viagem que transformaram seus negócios</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>Após aplicar as técnicas do curso, consegui aumentar minha margem de lucro em 37% em apenas 3 meses. Finalmente entendi como precificar meus pacotes corretamente!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CM</div>
+                        <div class="author-info">
+                            <h4>Carlos Mendonça</h4>
+                            <p>Mendes Viagens</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>O módulo sobre fluxo de caixa foi revolucionário para minha agência. Aprendi a gerir melhor o capital de giro e nunca mais tive problemas com sazonalidade.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div class="author-info">
+                            <h4>Amanda Pereira</h4>
+                            <p>Dream Tour</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>Finalmente um curso financeiro feito especificamente para nossa realidade. As estratégias de negociação com fornecedores já pagaram o investimento no curso.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Roberto Silva</h4>
+                            <p>Sunset Viagens</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investimento com retorno garantido</h2>
+                <p>Valor que se paga com os resultados obtidos nas primeiras aplicações</p>
+            </div>
+            <div class="price-card">
+                <h3>Curso Completo de Financeiro para Agências</h3>
+                <div class="price">R$ 1.297,00 <span>à vista</span></div>
+                <div class="price-info">ou 12x de R$ 127,03 no cartão de crédito</div>
+                
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> Acesso a todos os 5 módulos com 45 aulas</li>
+                    <li><i class="fas fa-check-circle"></i> Certificado de conclusão</li>
+                    <li><i class="fas fa-check-circle"></i> Grupo exclusivo para networking</li>
+                    <li><i class="fas fa-check-circle"></i> Planilhas profissionais de controle</li>
+                    <li><i class="fas fa-check-circle"></i> Acesso vitalício e atualizações gratuitas</li>
+                    <li><i class="fas fa-check-circle"></i> Suporte individualizado</li>
+                    <li><i class="fas fa-check-circle"></i> Material complementar em PDF</li>
+                </ul>
+                
+                <div class="guarantee">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Garantia de 7 dias: satisfação garantida ou devolução do valor investido</p>
+                </div>
+                
+                <a href="#" class="btn">Quero me inscrever agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perguntas frequentes</h2>
+                <p>Esclarecendo suas principais dúvidas</p>
+            </div>
+            <div class="faq-items">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Para quem é este curso?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Este curso é ideal para donos, gestores e profissionais de agências de viagem que desejam dominar o aspecto financeiro do negócio, melhorar a lucratividade e organizar as finanças da empresa.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Por quanto tempo tenho acesso ao curso?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O acesso ao curso é vitalício! Você poderá assistir às aulas quantas vezes quiser e terá direito a todas as atualizações futuras do conteúdo sem custo adicional.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>Preciso ter conhecimento prévio em finanças?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Não! O curso começa do zero e ensina todos os conceitos necessários de forma prática e aplicada ao contexto das agências de viagem.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>O curso oferece certificado?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Ao completar todos os módulos, você receberá um certificado digital de conclusão que poderá ser compartilhado em suas redes profissionais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Transforme o financeiro da sua agência hoje mesmo</h2>
+                <p>Junte-se a centenas de agentes que já dominam as finanças de seus negócios e estão colhendo resultados expressivos</p>
+                <a href="#pricing" class="btn">Garantir minha vaga agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FinanceiroViagens</h3>
+                    <p>Especializados em educação financeira para o segmento de turismo e viagens.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-envelope"></i> contato@financeiroviagens.com.br</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#benefits">Vantagens</a></li>
+                        <li><a href="#content">Conteúdo</a></li>
+                        <li><a href="#pricing">Investimento</a></li>
+                        <li><a href="#faq">Dúvidas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FinanceiroViagens - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade para os módulos expans
